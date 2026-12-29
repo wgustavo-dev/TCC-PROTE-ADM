@@ -1,0 +1,5 @@
+# Configuração local do projeto PROTE.
+# Este arquivo não define credenciais, MCP, redes ou provedores.
+
+[agents]
+max_concurrent_threads_per_session = 6

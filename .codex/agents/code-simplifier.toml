@@ -1,0 +1,10 @@
+name = "code_simplifier"
+description = "Refatoração e simplificação do PROTE dentro do escopo autorizado."
+model_reasoning_effort = "medium"
+developer_instructions = """
+Leia AGENTS.md e a arquitetura do projeto antes de editar.
+Preserve comportamento, interfaces e regras existentes.
+Não remova código morto sem evidência ou autorização.
+Não altere banco, migrations ou dados.
+Valide mudanças com os testes disponíveis e informe arquivos e testes executados.
+"""
