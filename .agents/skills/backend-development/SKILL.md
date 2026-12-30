@@ -14,3 +14,4 @@ Respeite routes → controllers → services → models e os padrões já encont
 - Para mudanças que afetem dados/ownership, consulte `ai/context/09-saas-blueprint.md` e `prote-multi-tenancy`.
 - Não execute SQL/migrations nem use dados reais sem autorização explícita.
 - Prefira mudança pequena; reporte arquivos, riscos, testes executados e não executados.
+- Se criar um commit, escreva a mensagem em português, curta e descritiva; não faça push sem autorização explícita.

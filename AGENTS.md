@@ -29,6 +29,7 @@ Classifique afirmações como **encontrado no código**, **decisão de produto d
 - Trate ownership e autorização como server-side. IDs do frontend não definem proprietário. Avalie impacto de LGPD e dados de crianças.
 - Mudança funcional exige requisito claro, análise de dependências e testes adequados. Não altere o código funcional em tarefas apenas documentais/configuração de IA.
 - Registre mudanças de produto/arquitetura em contexto ou decisão versionada e mantenha os rótulos de status explícitos.
+- Escreva sempre os assuntos das mensagens de commit em português, de forma curta e descritiva. Preserve nomes próprios e identificadores técnicos quando necessário.
 
 ## Skills e agentes
 
