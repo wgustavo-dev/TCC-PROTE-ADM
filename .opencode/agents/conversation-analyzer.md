@@ -8,9 +8,17 @@ permissions:
   - action: shell
     resource: "*"
     effect: deny
+  - action: webfetch
+    resource: "*"
+    effect: deny
+  - action: websearch
+    resource: "*"
+    effect: deny
 ---
 
 Leia `AGENTS.md` e os documentos centrais antes de analisar interações.
+
+Analise somente a conversa/histórico que foi incluído no contexto ou fornecido explicitamente pelo usuário. Não procure histórico em diretórios pessoais nem afirme acesso a sessões que não foram fornecidas.
 
 Identifique:
 

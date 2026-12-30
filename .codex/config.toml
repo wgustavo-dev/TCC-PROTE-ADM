@@ -1,5 +1,5 @@
-# Configuração local do projeto PROTE.
-# Este arquivo não define credenciais, MCP, redes ou provedores.
+# Limite project-scoped de subagentes para Codex.
+# Não concede permissões nem configura credenciais, MCP, rede ou provider.
 
 [agents]
 max_concurrent_threads_per_session = 6

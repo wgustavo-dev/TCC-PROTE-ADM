@@ -1,51 +1,42 @@
-# Regras de negócio
+# Regras de negócio e acesso
 
-## Regras confirmadas pela documentação ou código
+## Encontrado no código atual
 
-- O modelo atual é orientado por um condutor.
-- Monitor pertence a um condutor.
-- Alunos têm responsável obrigatório.
-- Alunos têm escola obrigatória.
-- Presença está vinculada a aluno.
-- Mensalidade está vinculada a aluno.
-- Documento está vinculado a condutor.
-- Despesas não possuem chave estrangeira confirmada na documentação atual.
-- Condutores e monitores possuem exclusão lógica.
+- Papéis JWT existentes: `CONDUTOR` e `MONITOR`.
+- Monitor é associado a condutor; alguns serviços de itinerário resolvem o condutor associado a partir da identidade autenticada.
+- Há relações de aluno com responsável e escola; vínculos diretos por condutor existem em parte do domínio, com nulabilidade/uso que varia por fluxo.
+- Presença e mensalidade se relacionam com aluno. A propriedade por condutor deve ser verificada em cada query e serviço.
+- Não há tenant nem papéis por organização implementados.
 
-## Regras encontradas no código
+## Direção de produto consolidada pela equipe
 
-- `CONDUTOR` e `MONITOR` são os papéis JWT existentes.
-- O monitor não escolhe manualmente o condutor vinculado em operações de itinerário; o sistema resolve pelo registro autenticado.
-- Orçamento possui nome do responsável e pode estar vinculado ao condutor.
-- Aluno possui turno, trajeto, embarque, desembarque e vínculo escolar.
-- Rotina automática verifica documentos, mensalidades, orçamentos, alunos e presenças.
+- Organização será a unidade que contrata e administra o transporte e poderá ter vários condutores.
+- Condutores e outros membros terão permissões apropriadas ao trabalho e à organização.
+- Monitor não deve criar cadastros de aluno ou responsável. A direção registrada permite ao monitor consultar dados operacionais e registrar ações como presença, embarque/desembarque e avisos conforme autorização.
+- Responsável terá identidade global no produto, mas o acesso aos dados será dado por vínculo autorizado com aluno e organização. Compartilhar nome, telefone ou escola nunca basta para conceder acesso.
+- Escola não recebe acesso automático a alunos. Filiais não são prioridade inicial.
+- Escola não tem papel de acesso implementado; não crie login de escola por inferência.
 
-## Fluxos pendentes ou já planejados
+Essas são regras-alvo de produto; não descrevem a API atual. A API hoje aceita `MONITOR` nas rotas de criação, edição e exclusão de alunos e responsáveis. Isso é uma lacuna a resolver antes do SaaS, sem alterar essas rotas como parte desta documentação.
 
-- Separar orçamento por nome de responsável e nome de aluno.
-- Ao aprovar orçamento, exigir valor da mensalidade e criar responsável/aluno/mensalidade inicial.
-- Gerar mensalidades no início de novos meses sem apagar histórico.
-- Permitir consulta de mensalidades passadas e atuais.
+## Modelo de autorização futuro — proposta
 
-Esses fluxos estão descritos no README como planejados ou parcialmente inconsistentes no estado atual. Não devem ser presumidos como concluídos sem evidência adicional.
+Separar quatro perguntas:
 
-## Permissões — Confirmada parcialmente
+- **Papel/permissão:** quais ações a pessoa pode executar?
+- **Membership:** a pessoa pertence à organização e está ativa?
+- **Entitlement:** a organização contratou o recurso?
+- **Quota:** a organização ainda está dentro do limite?
 
-- Existem dois papéis: condutor e monitor.
-- Condutor possui controle administrativo.
-- Monitor possui acesso limitado baseado em permissões já exibidas no frontend.
+Uma ação só deve ser aceita depois de validar identidade, membership, papel, ownership das entidades envolvidas e, quando aplicável, entitlement/quota. O frontend pode ocultar ações, mas a API é a autoridade.
 
-Regras granulares dos módulos não estão centralizadas em um modelo completo de RBAC.
+## Vocabulário a preservar
 
-## Proposta futura
+- **Responsável global:** identidade da pessoa responsável, que pode se relacionar com mais de uma organização.
+- **Vínculo responsável–aluno–organização:** autorização contextual de acompanhamento; não é inferida por dados de contato.
+- **Rota recorrente:** plano operacional repetido.
+- **Viagem:** execução em uma data/turno, com estados e eventos próprios; ainda precisa de definição de produto.
+- **Entitlement:** direito de usar uma funcionalidade contratado pela organização.
+- **Quota:** quantidade máxima permitida pelo plano.
 
-- usuários independentes;
-- organizações;
-- memberships;
-- roles globais e por organização;
-- permissões por recurso e ação;
-- planos e limites;
-- responsável como usuário;
-- rastreamento e operações de viagem.
-
-Todas estas regras são propostas e pendentes de detalhamento.
+Não invente transições de viagem, regras de transferência de aluno, visibilidade financeira ou exceções de permissão. Consulte [`06-pending-decisions.md`](06-pending-decisions.md).

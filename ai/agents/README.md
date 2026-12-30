@@ -1,24 +1,11 @@
-# Agentes especializados do PROTE
+# Agentes e skills do PROTE
 
-Os agentes implementados para OpenCode ficam em `.opencode/agents/`.
+Instruções comuns ficam em [`AGENTS.md`](../../AGENTS.md). Contexto e workflows ficam em `ai/context/` e `ai/workflows/`.
 
-Os agentes implementados para Codex ficam em `.codex/agents/`.
+- Skills compartilhadas: `.agents/skills/<id>/SKILL.md`.
+- Agentes OpenCode: `.opencode/agents/<id>.md`.
+- Agentes Codex: `.codex/agents/<id>.toml`.
+- Inventário e proveniência: [`MANIFEST.md`](MANIFEST.md).
+- Guia de uso: [`GUIA-DE-USO.md`](GUIA-DE-USO.md).
 
-Os agentes reutilizam, quando possível, agentes globais já instalados no ambiente. Esta pasta não duplica suas implementações originais.
-
-Regras comuns:
-
-- agentes de revisão são somente leitura;
-- agentes de simplificação podem editar somente dentro da tarefa autorizada;
-- Test Engineer não usa dados reais;
-- Conversation Analyzer não altera arquivos automaticamente;
-- todas as decisões devem apontar para `ai/context/` e ao código real.
-
-## Portabilidade
-
-O projeto fornece wrappers próprios suficientes para uso em máquinas sem ECC global. Consulte:
-
-- `ai/agents/MANIFEST.md`;
-- `ai/context/08-portability.md`.
-
-Não use caminhos absolutos da máquina onde o projeto foi criado.
+Os formatos de agente não são intercambiáveis. Consulte o guia antes de assumir permissões ou carregamento automático.

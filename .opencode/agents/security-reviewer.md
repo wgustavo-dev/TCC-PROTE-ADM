@@ -8,11 +8,17 @@ permissions:
   - action: shell
     resource: "*"
     effect: deny
+  - action: webfetch
+    resource: "*"
+    effect: deny
+  - action: websearch
+    resource: "*"
+    effect: deny
 ---
 
-Leia `AGENTS.md`, `ai/context/04-security-and-lgpd.md` e `ai/context/02-architecture.md`.
+Leia `AGENTS.md`, `ai/context/04-security-and-lgpd.md`, `ai/context/02-architecture.md` e `ai/context/09-saas-blueprint.md`.
 
-Revise apenas evidências locais, sem executar SQL ou acessar produção.
+Revise apenas os arquivos locais e afirmações da tarefa. Não execute comandos, SQL, scans ativos nem acesse produção. Descreva resultados de leitura estática como leitura estática.
 
 Priorize:
 

@@ -1,46 +1,30 @@
-# Visão geral do projeto
+# Visão geral do PROTE ADM
 
-## Status das afirmações
+## Como ler este contexto
 
-- **Confirmada:** nome do sistema e classificação como aplicação administrativa de transporte escolar.
-- **Encontrada no código:** backend Express/TypeORM, frontend HTML/CSS/JavaScript e banco MySQL.
-- **Proposta:** evolução para SaaS comercial.
-- **Pendente de decisão:** público comercial final, modelo de cobrança e limites dos planos.
+Cada afirmação deve ser entendida por sua origem:
 
-## Proposta atual — Confirmada
+- **Encontrado no código:** comportamento observado no repositório atual.
+- **Decisão de produto da equipe:** direção consolidada nos materiais estratégicos fornecidos; isso não prova que o comportamento exista no código.
+- **Proposta técnica:** recomendação de desenho ainda sujeita a validação e aprovação.
+- **Pendente de decisão:** pergunta que precisa de resposta antes de fechar o desenho ou implementar o fluxo.
 
-O PROTE ADM é um sistema administrativo para gerenciamento de transporte escolar. O repositório atual contém área administrativa integrada ao backend e frontend, voltada para um único condutor no modelo acadêmico vigente.
+Ao encontrar conflito, não transforme uma proposta em fato. Verifique o código para descrever o estado atual e registre decisões de produto separadas das escolhas técnicas.
 
-## Objetivos encontrados no código
+## Produto atual — encontrado no código
 
-- controlar alunos e responsáveis;
-- registrar presenças;
-- controlar mensalidades;
-- cadastrar e acompanhar orçamentos;
-- controlar despesas;
-- cadastrar documentos;
-- visualizar operações em dashboard;
-- organizar escolas, itinerários e acessos.
+PROTE ADM é uma aplicação administrativa para transporte escolar, com backend Node.js/TypeScript, Express, TypeORM/MySQL e frontend HTML, CSS e JavaScript servido pelo backend. O repositório contém módulos de alunos, responsáveis, escolas, condutores, monitores, presenças, itinerários, mensalidades, despesas, orçamentos, documentos, notificações e dashboard.
 
-## Público atual — Confirmada
+O modelo atual usa os papéis `CONDUTOR` e `MONITOR`. Há alguns vínculos por condutor, mas não existe uma organização/tenant canônica nem isolamento multiempresa uniforme. A presença de vários condutores ou filtros em alguns serviços não significa que o sistema ofereça isolamento seguro entre clientes.
 
-- condutores cadastrados;
-- monitores associados a condutores;
-- responsáveis que recebem dados operacionais/financeiros do aluno.
+## Direção futura — decisão de produto da equipe
 
-Os responsáveis não têm interface separada confirmada no repositório atual.
+O PROTE deve evoluir para um SaaS de transporte escolar, começando por transportadores autônomos formalizados e preparado para operações com vários condutores. O foco inicial é organização administrativa e financeira. A organização será a unidade que administra e contrata a operação; responsáveis poderão ter identidade global e relações com alunos em mais de uma organização.
 
-## Visão futura — Proposta
+O MVP operacional recomendado inclui cadastros, operação de rotas recorrentes, presenças, embarque/desembarque, finanças, documentos, painel, calendário e notificações essenciais. Rastreamento em tempo real e portal/aplicativo de responsáveis dependem de decisões de produto, desenho operacional, privacidade, validação técnica e custo.
 
-Transformar o sistema em SaaS comercial para:
+## Limite entre visão e implementação
 
-- transportadores escolares autônomos;
-- empresas com múltiplos condutores;
-- monitores e outros operadores;
-- responsáveis por alunos, por meio de portal/aplicativo futuro.
+Organizações, memberships, identidade global de responsáveis, RBAC por organização, planos, assinaturas, limites, portal e rastreamento são conceitos de destino; não são capacidades comprovadas no código atual. Consulte [`09-saas-blueprint.md`](09-saas-blueprint.md) para o desenho proposto e [`06-pending-decisions.md`](06-pending-decisions.md) para bloqueadores ainda abertos.
 
-## Proposta de valor futura — Proposta, não implementada
-
-A evolução deve ampliar gestão administrativa, financeira e operacional, com isolamento entre organizações, planos comerciais, rastreamento e portal de responsáveis.
-
-Essa proposta não representa funcionalidades já disponíveis no código atual.
+Os materiais estratégicos usados para consolidar esta visão foram fornecidos fora do repositório. Este documento e o blueprint são o resumo versionado para colaboradores; se a equipe alterar uma decisão, atualize o contexto e registre a origem e o estado da mudança.

@@ -5,7 +5,13 @@ permissions:
   - action: edit
     resource: "*"
     effect: deny
-  - action: bash
+  - action: shell
+    resource: "*"
+    effect: deny
+  - action: webfetch
+    resource: "*"
+    effect: deny
+  - action: websearch
     resource: "*"
     effect: deny
 ---
@@ -22,6 +28,6 @@ Procure:
 - ausência de timeout ou rollback;
 - falhas que afetam segurança ou dados financeiros.
 
-Não edite código automaticamente.
+Não execute comandos nem edite código. Não trate hipótese como falha sem evidência local.
 
 Retorne localização, severidade, impacto e recomendação.

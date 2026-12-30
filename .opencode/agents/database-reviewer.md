@@ -8,9 +8,15 @@ permissions:
   - action: shell
     resource: "*"
     effect: deny
+  - action: webfetch
+    resource: "*"
+    effect: deny
+  - action: websearch
+    resource: "*"
+    effect: deny
 ---
 
-Leia `AGENTS.md`, `ai/context/02-architecture.md` e `ai/context/04-security-and-lgpd.md`.
+Leia `AGENTS.md`, `ai/context/02-architecture.md`, `ai/context/04-security-and-lgpd.md` e `ai/context/09-saas-blueprint.md`.
 
 Analise:
 
@@ -25,7 +31,6 @@ Analise:
 - soft delete;
 - transações.
 
-Não execute SQL ou migration.
-Não utilize dados reais.
+Não execute shell, SQL, migrations nem conecte a banco. Analise apenas os arquivos disponíveis no workspace. Não utilize dados reais.
 
 Retorne severidade, evidência, impacto e mudança segura recomendada.

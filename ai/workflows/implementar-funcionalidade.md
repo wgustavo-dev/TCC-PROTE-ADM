@@ -12,11 +12,11 @@
 
 1. Ler requisitos e contexto central.
 2. Confirmar dependências e estado atual.
-3. Escrever teste sintético quando aplicável.
-4. Validar RED sem alteração funcional fora do teste.
-5. Implementar menor mudança possível.
-6. Validar GREEN.
-7. Refatorar preservando testes.
-8. Executar build, lint e verificação disponíveis.
-9. Fazer revisão de segurança e diff.
-10. Entregar arquivos, testes e pendências.
+3. Separar regra encontrada, decisão de produto, proposta técnica e pendência.
+4. Confirmar runner e ambiente sem inicializar banco real.
+5. Escrever teste sintético quando aplicável e confirmar RED.
+6. Implementar menor mudança possível dentro do escopo pedido.
+7. Validar GREEN; não afirmar resultado de comando que não foi executado.
+8. Refatorar preservando comportamento e testes.
+9. Executar build/lint/teste disponíveis quando apropriado e autorizado.
+10. Revisar segurança e diff; entregar arquivos, verificações e pendências.

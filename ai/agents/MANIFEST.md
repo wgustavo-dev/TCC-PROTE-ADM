@@ -1,56 +1,42 @@
-# Manifesto de agentes e skills portáveis
+# Manifesto de agentes e skills
 
-Este diretório define quais componentes globais foram incorporados ao repositório para que outros desenvolvedores não dependam da máquina do criador.
+## Princípios de proveniência
 
-## Convenção
+- Os arquivos versionados abaixo são instruções locais escritas/adaptadas para este repositório.
+- Nenhuma implementação global de ECC ou de outro terceiro foi copiada intencionalmente para estes diretórios.
+- Nomes semelhantes a agentes/skills globais descrevem a finalidade, não provam origem ou equivalência técnica.
+- Não há licença de terceiro a declarar para conteúdo próprio do projeto; qualquer futura incorporação de material externo exige registrar URL/origem, versão, licença e mudanças.
+- Skills devem permanecer pequenas, autossuficientes e apontar para contexto central; não dependem de pacotes ou skills globais.
 
-- Componentes autorados para este projeto ficam em `.opencode/agents`, `.codex/agents` e `.agents/skills`.
-- Skills locais canônicas ficam em `.agents/skills`; não duplicar as mesmas skills em `.opencode/skills`.
-- Componentes globais ECC são referenciados pelo nome e origem.
-- Não copie componentes globais inteiros sem licença/autoria confirmada.
-- O repositório deve conter instruções próprias suficientes para uso offline básico.
+## Agentes locais
 
-## Agentes portados/adaptados
+| Papel | OpenCode | Codex | Perfil esperado |
+|---|---|---|---|
+| Code Architect | `.opencode/agents/code-architect.md` | `.codex/agents/code-architect.toml` | Leitura/planejamento; shell desabilitado quando suportado. |
+| Code Simplifier | `.opencode/agents/code-simplifier.md` | `.codex/agents/code-simplifier.toml` | Edição dentro do escopo autorizado; Codex herda permissões do agente principal. |
+| Comment Analyzer | `.opencode/agents/comment-analyzer.md` | `.codex/agents/comment-analyzer.toml` | Revisão read-only; Codex desabilita shell quando suportado. |
+| Security Reviewer | `.opencode/agents/security-reviewer.md` | `.codex/agents/security-reviewer.toml` | Revisão estática read-only; Codex desabilita shell quando suportado. |
+| Test Engineer | `.opencode/agents/test-engineer.md` | `.codex/agents/test-engineer.toml` | Planejamento/criação/execução sintética conforme autorização e sandbox herdados. |
+| Conversation Analyzer | `.opencode/agents/conversation-analyzer.md` | `.codex/agents/conversation-analyzer.toml` | Analisa somente histórico fornecido; sem shell/memórias quando suportado. |
+| Silent Failure Hunter | `.opencode/agents/silent-failure-hunter.md` | `.codex/agents/silent-failure-hunter.toml` | Revisão read-only de erros/fallbacks; shell desabilitado quando suportado. |
+| Database Reviewer | `.opencode/agents/database-reviewer.md` | `.codex/agents/database-reviewer.toml` | Revisão read-only; não executa comandos ou SQL. |
 
-| Agente no projeto | Equivalente global | Tecnologia/uso | Codex | OpenCode |
-|---|---|---|---|---|
-| Code Architect | `code-architect` | arquitetura TypeScript/MySQL | TOML | Markdown |
-| Code Simplifier | `code-simplifier` | refatoração | TOML | Markdown |
-| Comment Analyzer | `comment-analyzer` | comentários/TODO | TOML | Markdown |
-| Security Reviewer | `security-reviewer` / `security-review` | segurança/LGPD | TOML | Markdown |
-| Test Engineer | `tdd-guide` + `pr-test-analyzer` + `e2e-runner` | testes | TOML | Markdown |
-| Conversation Analyzer | `conversation-analyzer` | análise de interações | TOML | Markdown |
-| Silent Failure Hunter | `silent-failure-hunter` | falhas silenciosas | adaptável | portável |
-| Database Reviewer | `database-reviewer` | schema/queries | adaptável | portável |
+## Skills locais
 
-## Skills portadas/adaptadas
+As sete skills em `.agents/skills/` são do projeto e têm um diretório por ID. OpenCode e Codex usam o padrão `SKILL.md`; cada ferramenta tem descoberta e semântica próprias. OpenCode descobre `.agents/skills` automaticamente. Codex exige versão/cliente compatível; não presumir que a invocação explícita ou agentes personalizados funcionam em todo cliente.
 
-| Skill | Origem global | Status |
+| Skill | Finalidade | Origem |
 |---|---|---|
-| `prote-domain` | projeto | criada |
-| `prote-multi-tenancy` | projeto | criada |
-| `prote-testing` | projeto + ECC | adaptada |
-| `backend-patterns` | ECC | global/recomendada |
-| `typescript-patterns` | ECC | global/recomendada |
-| `coding-standards` | ECC | global/recomendada |
-| `api-design` | ECC | global/recomendada |
-| `database-migrations` | ECC | global/recomendada |
-| `mysql-patterns` | ECC | global/recomendada |
-| `security-review` | ECC | global/recomendada |
-| `tdd-workflow` | ECC | global/recomendada |
-| `e2e-testing` | ECC | global/recomendada |
-| `verification-loop` | ECC | global/recomendada |
-| `change-impact` | ECC | global/recomendada |
-| `architecture-decision-records` | ECC | global/recomendada |
+| `prote-domain` | Domínio e status de afirmações PROTE. | Conteúdo próprio do projeto. |
+| `prote-multi-tenancy` | Ownership e isolamento futuro. | Conteúdo próprio do projeto. |
+| `prote-testing` | Testes sintéticos e regressão. | Conteúdo próprio do projeto. |
+| `backend-development` | Padrões backend existentes. | Conteúdo próprio do projeto. |
+| `database-migrations` | Planejar schema e migrações seguras. | Conteúdo próprio do projeto. |
+| `api-design` | Contratos e controles de endpoints. | Conteúdo próprio do projeto. |
+| `security-review` | Revisão de segurança e LGPD. | Conteúdo próprio do projeto. |
 
-## Skills não portadas
+## Configuração
 
-- frameworks inexistentes no projeto;
-- ferramentas não relacionadas ao transporte escolar;
-- agentes de nuvem ou fintech sem aplicação atual;
-- integrações que exigem contas, plugins ou secrets;
-- conteúdo com licença não confirmada no repositório global.
-
-## Resultado esperado
-
-Membros podem trabalhar com contexto e agentes locais do projeto mesmo sem cópia global ECC. Quando uma skill global estiver disponível, ela pode complementar o conjunto local. Nenhum caminho absoluto do autor deve ser usado.
+- `.opencode/opencode.json` mantém apenas schema; agentes e skills estão nos diretórios descobertos pela ferramenta.
+- `.codex/config.toml` limita threads concorrentes. Não configura provider, autenticação, MCP ou credenciais.
+- Os controles de segurança são específicos da ferramenta e podem ser sobrepostos por configuração de usuário/organização. Validar em runtime antes de afirmar isolamento de permissões.

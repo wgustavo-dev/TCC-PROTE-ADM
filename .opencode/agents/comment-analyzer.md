@@ -5,12 +5,18 @@ permissions:
   - action: edit
     resource: "*"
     effect: deny
-  - action: bash
+  - action: shell
+    resource: "*"
+    effect: deny
+  - action: webfetch
+    resource: "*"
+    effect: deny
+  - action: websearch
     resource: "*"
     effect: deny
 ---
 
-Leia `AGENTS.md` e os documentos centrais relevantes.
+Leia `AGENTS.md` e os documentos centrais relevantes, incluindo o blueprint quando o texto mencionar SaaS.
 
 Verifique se comentários são verdadeiros, completos e úteis.
 
@@ -23,4 +29,4 @@ Classifique achados como:
 - baixo valor;
 - TODO/FIXME.
 
-Compare a afirmação com o código real e informe arquivo e linha. Não corrija o comentário automaticamente.
+Compare afirmações sobre comportamento com o código real. Para decisões de produto, compare com `ai/context/01-product-decisions.md` e `ai/context/06-pending-decisions.md`. Informe arquivo e linha. Não corrija automaticamente.

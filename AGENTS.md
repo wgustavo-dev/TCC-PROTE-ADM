@@ -1,10 +1,10 @@
-# Instruções gerais — PROTE
+# Instruções para agentes — PROTE ADM
 
-Este repositório contém o PROTE ADM, um sistema de gestão de transporte escolar. Esta arquitetura é de fase acadêmica/monolítica atual e não deve ser confundida automaticamente com o SaaS futuro.
+Este repositório contém o sistema acadêmico/monolítico atual e o planejamento de um SaaS futuro. Não confunda direção de produto com funcionalidade já implementada.
 
-## Contexto obrigatório
+## Antes de analisar ou editar
 
-Antes de implementar ou revisar alterações, leia:
+Leia primeiro:
 
 1. `ai/context/00-project-overview.md`
 2. `ai/context/02-architecture.md`
@@ -12,55 +12,30 @@ Antes de implementar ou revisar alterações, leia:
 4. `ai/context/04-security-and-lgpd.md`
 5. `ai/context/06-pending-decisions.md`
 
-Leia também a documentação específica da tarefa:
+Para tarefas de produto, arquitetura-alvo ou roadmap, leia também `ai/context/01-product-decisions.md`, `ai/context/05-roadmap.md` e `ai/context/09-saas-blueprint.md`. Para ferramentas de IA, leia `ai/context/07-ai-integrations.md` e `ai/context/08-portability.md`. Siga o workflow correspondente em `ai/workflows/`.
 
-- Produto e prioridades: `ai/context/01-product-decisions.md`
-- Roadmap: `ai/context/05-roadmap.md`
-- Integrações de IA: `ai/context/07-ai-integrations.md`
+Classifique afirmações como **encontrado no código**, **decisão de produto da equipe**, **recomendação/proposta técnica** ou **pendente de decisão**. Confirme comportamento no código antes de chamá-lo de implementado. Quando a decisão da equipe estiver num documento estratégico externo, use apenas o resumo versionado em `ai/context/` e não finja que a fonte externa está disponível a todos.
 
-Use os workflows em `ai/workflows/` para tarefas recorrentes.
+## Regras de trabalho
 
-## Regras fundamentais
+- Preserve os padrões existentes de routes, controllers, services, models e middleware.
+- Entenda dependências e ownership antes de alterar qualquer fluxo.
+- Não invente regra de negócio, contrato, preço, quota, permissão ou decisão.
+- Não execute SQL, migrations ou mudanças de banco sem autorização explícita. O `server.ts` atual contém SQL de inicialização que pode alterar schema/dados; não o execute contra banco real para verificar documentação.
+- Não rode comandos destrutivos, drops, resets, force-push ou limpeza irreversível.
+- Não instale dependências/plugins nem conecte contas sem pedido explícito.
+- Não adicione credenciais ou `.env` de produção. Não exponha segredo, token, cookie, chave privada, CPF, dado de menor ou outro dado pessoal.
+- Use dados sintéticos. Não envie dados pessoais a serviços externos sem autorização e finalidade documentada.
+- Trate ownership e autorização como server-side. IDs do frontend não definem proprietário. Avalie impacto de LGPD e dados de crianças.
+- Mudança funcional exige requisito claro, análise de dependências e testes adequados. Não altere o código funcional em tarefas apenas documentais/configuração de IA.
+- Registre mudanças de produto/arquitetura em contexto ou decisão versionada e mantenha os rótulos de status explícitos.
 
-- Preserve os padrões existentes em backend MVC, services, controllers, routes e models.
-- Não invente regras de negócio, contratos, valores comerciais, funcionalidades ou decisões pendentes.
-- Separe “confirmado”, “encontrado no código”, “proposto” e “pendente de decisão”.
-- Não considere funcionalidades descritas como propostas como já implementadas.
-- Entenda dependências de entidades, serviços, rotas e frontend antes de alterar qualquer fluxo.
-- Não aplique SQL, migrations ou alterações no banco sem autorização explícita.
-- Não execute comandos destrutivos, drops, resets, force-push ou limpeza irreversível.
-- Não instale dependências ou plugins sem solicitação explícita.
-- Não adicione credenciais reais ou arquivos `.env` de produção.
-- Nunca exponha senhas, tokens, cookies, chaves privadas, CPF, dados de menores ou dados pessoais em logs, respostas ou relatórios.
-- Preserve o comportamento existente ao refatorar; mudanças funcionais exigem requisitos claros e testes.
-- Priorize segurança, regressões e cobertura de testes.
-- Trate toda operação como potencialmente multi-tenant futura: usuários e dados devem pertencer ao condutor/organização correta.
-- Não use dados reais de produção em testes.
-- Não envie dados pessoais a serviços externos sem autorização.
+## Skills e agentes
 
-## Segurança e isolamento
+Use skills locais de `.agents/skills/` quando aplicáveis. Os agentes OpenCode e Codex têm formatos e capacidades diferentes; não presuma que texto de instrução, por si só, limita ferramentas. Agentes read-only devem usar restrições de ferramenta quando o formato/cliente suportar.
 
-- Autenticação e autorização devem ser verificadas antes de operações sensíveis.
-- Nenhum recurso pertencente a um condutor ou monitor pode ser acessado por outro usuário sem regra explícita.
-- Prefira filtros por identidade autenticada em repositories e queries.
-- Não confie em IDs enviados pelo frontend para selecionar o proprietário dos dados.
-- Avalie LGPD, finalidade, minimização, retenção e dados de crianças em novas funcionalidades.
+Os papéis citados em workflows são responsabilidades sugeridas, não ordem automática para iniciar subagentes. Só delegue quando o pedido/regras da sessão autorizarem e a ferramenta suportar.
 
-## Implementação
+## Entrega
 
-- Faça mudanças pequenas e verificáveis.
-- Preserve arquivos e configurações existentes.
-- Não altere código funcional nesta etapa de preparação do ambiente de IA.
-- Execute somente comandos de leitura, build ou teste autorizados pela tarefa.
-- Consulte `AGENTS.md` em subdiretórios caso sejam adicionados.
-
-## Finalização
-
-Ao concluir uma tarefa, informe:
-
-- arquivos modificados;
-- comportamento funcional afetado;
-- testes executados e seus resultados;
-- verificações não realizadas;
-- riscos ou pendências restantes;
-- decisões de arquitetura que exigem documentação ou aprovação.
+Informe arquivos modificados, comportamento funcional afetado, verificações e resultados, testes não executados, riscos/pêndencias e decisões que ainda exigem aprovação. Para tarefa só documental, diga explicitamente que não houve alteração funcional e indique as validações estáticas feitas.

@@ -14,10 +14,10 @@ Entender requisito, dependências, impactos e riscos antes de alterar código.
 ## Ordem
 
 1. Ler `AGENTS.md` e contexto central relevante.
-2. Separar confirmado, implementado, proposto e pendente.
+2. Separar encontrado no código, decisão de produto da equipe, proposta técnica e pendência.
 3. Mapear entidades e fluxos atuais.
 4. Identificar dependências frontend/backend/banco.
-5. Verificar autorização e isolamento por condutor/tenant.
+5. Verificar autorização e ownership atual; avaliar tenant futuro pelo blueprint sem presumir implementação.
 6. Identificar riscos LGPD.
 7. Definir testes mínimos.
-8. Entregar análise sem editar arquivos.
+8. Entregar análise sem editar arquivos, com evidências e decisões necessárias antes da implementação.

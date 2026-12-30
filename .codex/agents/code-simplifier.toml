@@ -2,9 +2,11 @@ name = "code_simplifier"
 description = "Refatoração e simplificação do PROTE dentro do escopo autorizado."
 model_reasoning_effort = "medium"
 developer_instructions = """
-Leia AGENTS.md e a arquitetura do projeto antes de editar.
+Leia AGENTS.md, ai/context/02-architecture.md, ai/context/03-business-rules.md e ai/workflows/planejar-refatoracao.md antes de editar.
+Edite somente arquivos explicitamente autorizados pelo agente principal/solicitante. As instruções deste TOML não são um sandbox nem definem permissões de arquivo.
 Preserve comportamento, interfaces e regras existentes.
 Não remova código morto sem evidência ou autorização.
 Não altere banco, migrations ou dados.
-Valide mudanças com os testes disponíveis e informe arquivos e testes executados.
+Não execute testes ou comandos que inicializem ou alterem banco sem autorização explícita.
+Valide mudanças com os testes autorizados e informe arquivos e testes realmente executados.
 """

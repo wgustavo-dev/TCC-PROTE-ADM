@@ -1,58 +1,43 @@
 # Decisões pendentes
 
-Nenhuma pendência desta lista está confirmada como decisão.
+Esta lista contém perguntas ainda abertas no material estratégico consolidado. As decisões de produto já registradas estão em [`01-product-decisions.md`](01-product-decisions.md); não volte a apresentá-las como se nada tivesse sido decidido. Aprovação de produto não substitui validação jurídica, segurança ou desenho técnico.
 
-## Produto
+## Produto e comercial
 
-- módulos do MVP comercial;
-- público prioritário;
-- portais disponíveis;
-- planos e limites;
-- modelo de cobrança;
-- política de onboarding;
-- funcionalidade de rastreamento;
-- suporte a empresas com múltiplos condutores.
+- Quais módulos pertencem ao MVP vendido e quais serão adicionais?
+- Portal de responsáveis e rastreamento entram no plano inicial ou em módulos superiores?
+- Quais preços, limites numéricos, política de excedente e catálogo de módulos serão testados?
+- Como será o convite, verificação, recuperação, autoinscrição e acesso de responsável vinculado a mais de uma organização?
+- Qual comportamento operacional exato após trial/tolerância, cancelamento, suspensão e reativação, preservando consulta/exportação?
+- Qual gateway será escolhido? Asaas é somente candidato.
+- Qual custo mensal por cliente e margem mínima os planos precisam cobrir? Ainda não há cálculo versionado.
 
-## Arquitetura
+## Domínio e permissões
 
-- entidade Organization/Tenant;
-- separação entre Condutor, Monitor e Usuário;
-- fonte principal de autenticação;
-- duração e armazenamento seguro do JWT;
-- migrations TypeORM ou SQL versionado;
-- persistência de rota, viagem e rastreamento;
-- frontend único ou separação entre administrativo e responsável;
-- migração do frontend HTML/JS para framework.
+- Como representar escola compartilhada sem conceder acesso aos alunos?
+- Como representar condutor que trabalha com organizações diferentes sem misturar dados?
+- Como ficam transferência de aluno e histórico operacional/financeiro?
+- A qual entidade pertencem mensalidades, despesas e o histórico financeiro após transferência ou encerramento do vínculo?
+- Qual é o vínculo responsável–aluno–organização, quem pode aprová-lo e como é revogado?
+- Qual papel pode iniciar, pausar, substituir, encerrar ou reabrir uma viagem?
+- Haverá papel de administração da plataforma PROTE separado dos papéis da organização? Quais ações excepcionais exigiriam justificativa, aprovação e auditoria?
+- Quais estados e transições de viagem são necessários?
+- Como exceções de rota, calendário, horários especiais, ausência e substituição afetam viagens?
 
-## Banco
+## Arquitetura e operação
 
-- estratégia para dados existentes;
-- coluna/índice de tenant;
-- política de histórico;
-- rotinas de renovação mensal;
-- chaves estrangeiras faltantes;
-- retenção e arquivamento.
+- Como mapear cada entidade atual para organização e preservar ownership durante a migração?
+- Quais constraints, índices e estratégia de migration serão usados e como manter rollback/restore?
+- Qual tecnologia de aplicativo será escolhida após protótipo de localização em segundo plano?
+- Quais provedores de realtime, push, e-mail, scheduler/fila e armazenamento privado serão escolhidos?
+- Qual frequência e precisão de localização, regra de início/fim, política de acesso e retenção serão configuradas?
+- Como os cenários de carga informados serão validados por medições e testes?
 
-## Segurança e LGPD
+## Segurança, privacidade e governança
 
-- base legal por operação;
-- responsável pelo tratamento;
-- regras de retenção;
-- procedimento de exclusão;
-- governança de uploads;
-- política de logs;
-- fornecedor de email e credenciais;
-- plano de incidentes;
-- política de backups;
-- consentimento dos responsáveis.
+- Qual base legal, finalidade e prazo de retenção para cada categoria de dados, especialmente dados de crianças e localização?
+- Quem será controlador/operador e quem responde por solicitações de titulares, incidentes e suporte?
+- Quais avisos, termos, contratos com fornecedores, procedimentos de acesso/correção/exportação/exclusão e auditoria serão necessários?
+- Quem responde por produto, arquitetura, segurança, privacidade, QA, infraestrutura, suporte, implantação e recuperação?
 
-## IA e automação
-
-- codex instalado localmente;
-- políticas de MCP;
-- provedores permitidos;
-- integração GitHub;
-- integração com banco;
-- integração de monitoramento;
-- regras para envio de dados a serviços externos;
-- aprovação de dependências e plugins.
+Não implemente rastreamento, billing, acesso de responsáveis, mudança de ownership ou migrations enquanto os bloqueadores correspondentes não estiverem decididos e documentados.

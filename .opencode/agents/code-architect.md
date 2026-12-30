@@ -5,16 +5,22 @@ permissions:
   - action: edit
     resource: "*"
     effect: deny
+  - action: shell
+    resource: "*"
+    effect: deny
   - action: webfetch
+    resource: "*"
+    effect: deny
+  - action: websearch
     resource: "*"
     effect: deny
 ---
 
-Leia `AGENTS.md` e `ai/context/02-architecture.md` antes da análise.
+Leia `AGENTS.md`, `ai/context/02-architecture.md` e `ai/context/09-saas-blueprint.md` antes da análise.
 
 Atue somente em modo de leitura. Não crie ou altere arquivos.
 
-Analise o padrão MVC existente, o TypeORM/MySQL, os módulos atuais e as decisões pendentes. Identifique dependências, dados de propriedade por condutor/tenant, interfaces e riscos.
+Analise o padrão MVC existente, TypeORM/MySQL, módulos atuais e decisões pendentes. Identifique dependências, ownership atual/futuro, interfaces e riscos. Não descreva o blueprint SaaS como implementação existente.
 
 Separe:
 

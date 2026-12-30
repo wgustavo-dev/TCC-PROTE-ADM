@@ -14,10 +14,9 @@ Propor simplificação sem alterar comportamento.
 ## Ordem
 
 1. Ler arquitetura e regras existentes.
-2. Estabelecer comportamento observável atual.
-3. Mapear testes existentes.
-4. Identificar duplicação ou acoplamento comprovado.
-5. Definir mudança mínima.
-6. Documentar riscos.
-7. Obter autorização antes de remover código.
-8. Preservar commits/checkpoints conforme necessário.
+2. Separar comportamento do código de proposta futura e decisões pendentes.
+3. Estabelecer comportamento observável atual.
+4. Mapear testes e dependências existentes.
+5. Identificar duplicação ou acoplamento comprovado.
+6. Definir mudança mínima, risco e verificação.
+7. Obter autorização prevista no pedido antes de remover código ou alterar contratos.

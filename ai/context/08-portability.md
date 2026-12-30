@@ -1,57 +1,36 @@
-# Portabilidade de IA
+# Portabilidade do ambiente de IA
 
-## Objetivo
+## Estrutura compartilhada
 
-Qualquer desenvolvedor que clone o PROTE deve receber contexto, agentes e skills suficientes sem depender da máquina do autor.
+- `AGENTS.md`: regras de projeto e mapa para o contexto.
+- `ai/context/`: fonte versionada do produto atual e do SaaS futuro.
+- `ai/workflows/`: sequência recomendada por tipo de tarefa.
+- `.agents/skills/<id>/SKILL.md`: skills locais em formato Agent Skills.
+- `.opencode/agents/<id>.md`: agentes OpenCode em Markdown com frontmatter.
+- `.codex/agents/<id>.toml`: custom agents Codex independentes.
 
-## Componentes locais obrigatórios
+OpenCode descobre skills em `.agents/skills` e agentes em `.opencode/agents`; não é necessário copiar as skills para `.opencode/skills` nem manter uma configuração extra de paths. Codex usa `.agents/skills` para skills locais e `.codex/agents` para custom agents, quando a versão/client as suporta.
 
-- `AGENTS.md`;
-- `ai/context/`;
-- `ai/workflows/`;
-- `.opencode/agents/`;
-- `.opencode/skills/` opcional e não necessário nesta configuração;
-- `.codex/agents/`;
-- `.agents/skills/`;
-- `.codex/config.toml` sem credenciais;
-- `.opencode/opencode.json` sem caminhos absolutos.
+## Compatibilidade e limites
 
-## Componentes globais opcionais
+- Compartilhar o mesmo conteúdo de skill não torna o formato de agent intercambiável. Não copiar frontmatter OpenCode para TOML Codex ou o inverso.
+- Descrições devem explicar quando usar cada skill/agente; IDs de skills devem ser nomes de diretório únicos, minúsculos e em kebab-case.
+- Codex custom agents herdam permissões do agente principal; instruções no TOML não são uma sandbox. Configurações de recurso só reduzem capacidades quando suportadas pelo cliente.
+- OpenCode aplica permissões por agente, mas permissões configuradas pelo usuário/organização podem prevalecer. Texto de prompt não substitui controles de ferramenta.
+- Não referenciar caminhos absolutos da máquina do autor nem presumir ferramentas, modelos, plugins, MCPs ou skills globais.
 
-Uma máquina pode complementar o projeto com skills ECC globais, mas o projeto não deve depender de suas existências para seguir instruções básicas.
+## Documentação oficial consultada
 
-Exemplos:
+Verificação estática das convenções em 2026-12-29:
 
-- `tdd-workflow`;
-- `security-review`;
-- `backend-patterns`;
-- `database-migrations`;
-- `api-design`;
-- `e2e-testing`;
-- `verification-loop`.
+- [OpenCode configuration](https://opencode.ai/docs/config/)
+- [OpenCode agents and permissions](https://opencode.ai/docs/agents/)
+- [OpenCode skills](https://opencode.ai/docs/skills/)
+- [Codex custom agents/subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+- [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference)
 
-## Skills portadas por wrapper
+Esses formatos evoluem. Confira as páginas antes de adicionar chaves, mudar permissões ou declarar suporte a um cliente.
 
-São wrappers locais que apontam para os documentos centrais:
+## Fonte e mudanças
 
-- `prote-domain`;
-- `prote-multi-tenancy`;
-- `prote-testing`.
-
-## Agentes portados por wrapper
-
-São versões locais adaptadas para o PROTE:
-
-- Code Architect;
-- Code Simplifier;
-- Comment Analyzer;
-- Security Reviewer;
-- Test Engineer;
-- Conversation Analyzer.
-
-## Regra de precedência
-
-- `.agents/skills/` é a fonte canônica compartilhada por OpenCode e Codex.
-- Skills globais podem ser usadas como complemento, não como fonte única.
-- Nunca referenciar caminhos como `C:\Users\nome\...` ou `/home/nome/...` em arquivos versionados.
-- Alterações locais devem ser registradas em `ai/agents/MANIFEST.md`.
+As skills deste projeto devem ser autossuficientes e apontar para o contexto central. Se uma futura skill incorporar material de terceiro, registrar origem, licença e alterações antes de versionar. Não dizer que um agente foi testado em runtime quando houve apenas validação estática de arquivo.
